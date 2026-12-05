@@ -2,157 +2,139 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сколько еще осталось страдать</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сколько еще осталось страдать</title>
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <!-- Comfortaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #000;
-    color: #fff;
-    font-family: Comfortaa, sans-serif;
-    padding: 24px;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-main {
-    width: 100%;
-    max-width: 520px;
-}
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: #000000;
+            color: #ffffff;
+            font-family: 'Comfortaa', sans-serif;
+            font-weight: 700;
+        }
 
-h1 {
-    font-size: 20px;
-    font-weight: 500;
-    margin: 0 0 6px;
-}
+        .container {
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+        }
 
-.subtitle {
-    color: #777;
-    font-size: 13px;
-}
+        h1 {
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
 
-.percent {
-    font-size: clamp(64px, 15vw, 88px);
-    font-weight: 400;
-    letter-spacing: -5px;
-    margin-top: 65px;
-}
+        .subtitle {
+            font-size: 13px;
+            font-weight: 700;
+            color: #888888;
+            margin-bottom: 35px;
+        }
 
-.progress-track {
-    width: 100%;
-    height: 5px;
-    background: #292929;
-    margin-top: 22px;
-}
+        .percent {
+            font-family: 'Comfortaa', sans-serif;
+            font-size: 68px;
+            font-weight: 700;
+            letter-spacing: -3px;
+            margin-bottom: 25px;
+        }
 
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #fff;
-    transition: width 0.6s ease;
-}
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #252525;
+            border-radius: 20px;
+            overflow: hidden;
+        }
 
-.details {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    font-size: 12px;
-    color: #888;
-}
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #ffffff;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
 
-.info {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 65px;
-    padding-top: 18px;
-    border-top: 1px solid #292929;
-    font-size: 13px;
-}
+        .info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #888888;
+        }
 
-.info span:last-child {
-    color: #888;
-}
-
-footer {
-    margin-top: 55px;
-    font-size: 11px;
-    color: #555;
-}
-</style>
+        .footer {
+            margin-top: 45px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #666666;
+        }
+    </style>
 </head>
 
 <body>
-<main>
-    <h1>Страдание</h1>
-    <div class="subtitle">Учебный год 2026–2027</div>
 
-    <div class="percent" id="percent">0%</div>
-    <div class="subtitle">страданий пройдено пройдено</div>
+    <div class="container">
+        <h1>Страдания</h1>
+        <p class="subtitle">2026 — 2027</p>
 
-    <div class="progress-track">
-        <div class="progress-fill" id="progress"></div>
+        <div class="percent" id="percent">0%</div>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div class="info">
+            <span>19 August 2026</span>
+            <span>10 July 2027</span>
+        </div>
+
+        <div class="footer" id="remaining"></div>
     </div>
 
-    <div class="details">
-        <span id="passed">0 дней прошло</span>
-        <span id="remaining">0 дней осталось</span>
-    </div>
+    <script>
+        const startDate = new Date("2026-08-19T00:00:00");
+        const endDate = new Date("2027-07-10T00:00:00");
 
-    <div class="info">
-        <span>Начало учебного года</span>
-        <span>19.08.2026</span>
-    </div>
+        const now = new Date();
 
-    <div class="info" style="margin-top: 0; border-top: none; padding-top: 12px;">
-        <span>Начало каникул</span>
-        <span>10.07.2027</span>
-    </div>
+        const total = endDate - startDate;
+        const elapsed = now - startDate;
 
-    <footer>PROGRESS TRACKER</footer>
-</main>
+        let percentage = (elapsed / total) * 100;
+        percentage = Math.max(0, Math.min(100, percentage));
 
-<script>
-const start = new Date(2026, 7, 19);
-const end = new Date(2027, 6, 10);
+        document.getElementById("percent").textContent =
+            percentage.toFixed(1) + "%";
 
-function update() {
-    const now = new Date();
-    const today = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate()
-    );
+        document.getElementById("progress").style.width =
+            percentage + "%";
 
-    const total = (end - start) / 86400000;
-    const passed = Math.max(0, Math.min(
-        total, (today - start) / 86400000
-    ));
+        const remainingDays = Math.max(
+            0,
+            Math.ceil((endDate - now) / (1000 * 60 * 60 * 24))
+        );
 
-    const remaining = total - passed;
-    const percentage = passed / total * 100;
+        document.getElementById("remaining").textContent =
+            remainingDays + " days remaining";
+    </script>
 
-    document.getElementById("percent").textContent =
-        percentage.toFixed(1) + "%";
-
-    document.getElementById("progress").style.width =
-        percentage + "%";
-
-    document.getElementById("passed").textContent =
-        Math.floor(passed) + " дней прошло";
-
-    document.getElementById("remaining").textContent =
-        Math.ceil(remaining) + " дней осталось";
-}
-
-update();
-setInterval(update, 60000);
-</script>
 </body>
 </html>
